@@ -1,0 +1,73 @@
+print("Welcome to GradeBook Analyzer")
+import statistics  # this will help to find out medain, mode and mean without writing long code as it is a library of stats  
+def manual_input():
+
+    marks={}
+    n=int(input("enter no. of students:"))
+    for i in range(n):
+        name=input(f"enter name of student {i+1}: ")
+        score=float(input(f"enter score of {name}: "))
+        marks[name] = score
+    return marks
+marks=manual_input()
+print(marks)
+
+# for average marks
+def avg(marks):
+    print(sum(marks.values())/len(marks))
+avg(marks)    
+    
+# for maximum marks
+def max_marks(marks):
+    name=max(marks,key=marks.get)
+    print("highest marks:",marks[name])
+    print("topper:",name)
+max_marks(marks)
+
+# for minimum marks
+def min_marks(marks):
+    name=min(marks,key=marks.get)
+    print("lowest marks:",marks[name])
+    print("least scorer:",name)
+min_marks(marks)
+
+# code for median
+def median_marks(marks):
+    print("median marks:",statistics.median(marks.values()))
+median_marks(marks)    
+
+# grade assigner
+grades={}
+def assign_grades(marks):
+
+    for name, marks in marks.items():
+        if marks>=90:
+            grades[name]="A"
+        elif marks>=80:
+            grades[name]="B"
+        elif marks>=70:
+            grades[name]="C"
+        elif marks>=40 or marks<=69:
+            grades[name]="D"
+        else:
+            grades[name]="E"
+    print(grades)
+assign_grades(marks)
+
+# for grade distribution counting
+def count_grade_distribution(grades):
+    distribution = {'A':0, 'B':0, 'C':0, 'D':0, 'E':0}
+    for grade in grades.values():
+        distribution[grade] += 1
+    print(distribution)
+count_grade_distribution(grades)
+
+def display_table(marks, grades):
+    print("\nNAME\t\tMARKS\tGRADE")
+    print("-"*30)
+    for name in marks:
+        print(f"{name:<15}{marks[name]:<10}{grades[name]}")
+display_table(marks, grades)      
+
+
+print("\nThank You for using GradeBook Analyzer!")
